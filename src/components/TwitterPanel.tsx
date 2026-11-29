@@ -47,13 +47,22 @@ export default function TwitterPanel({ store }: Props) {
           Download entries
           <span className="ml-1 text-xs text-gray-400">({count})</span>
         </span>
-        <button
-          onClick={() => imageCategory.download("twitter.json")}
-          disabled={count === 0}
-          className="px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
-        >
-          Export
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => imageCategory.download("twitter.json")}
+            disabled={count === 0}
+            className="px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          >
+            Export
+          </button>
+          <button
+            onClick={() => imageCategory.downloadBash("twitter-download.sh")}
+            disabled={count === 0}
+            className="px-3 py-1.5 text-xs font-medium rounded-md bg-gray-800 text-white hover:bg-gray-900 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          >
+            Export Bash
+          </button>
+        </div>
       </div>
     </div>
   );
