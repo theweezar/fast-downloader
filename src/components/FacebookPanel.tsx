@@ -1,6 +1,11 @@
 import { useState } from "react";
 import type { UrlStore } from "../lib/url-store";
-import { CATEGORY } from "../lib/url-store";
+import {
+  CATEGORY,
+  downloadEntries,
+  downloadBashScript,
+  downloadBashNodeScript,
+} from "../lib/url-store";
 import { useUrlStore } from "../hooks/useUrlStore";
 import {
   isReelPage,
@@ -9,13 +14,15 @@ import {
   extractFacebookVideoUrls,
   extractFacebookStoryThumbnailUrls,
 } from "../lib/facebook-helpers";
-import {
-  mkEntry
-} from "../lib/interceptors/facebook";
+import { mkEntry } from "../lib/interceptors/facebook";
 import type { GlobalState } from "../lib/global-state";
 import type { FacebookState } from "../types";
 import { useGlobalState } from "../hooks/useGlobalState";
 import { SiFacebook } from "react-icons/si";
+import { Section, Row, Option, Button, Select } from "./ui";
+
+type Format = "entries" | "bash" | "node";
+type Resource = "both" | "image" | "video";
 
 interface Props {
   store: UrlStore;
@@ -26,6 +33,9 @@ export default function FacebookPanel({ store, globalState }: Props) {
   const images = store.getCategory(CATEGORY.IMAGES);
   const { count } = useUrlStore(store, images);
   const { snapshot } = useGlobalState(globalState);
+  const [imagesFormat, setImagesFormat] = useState<Format>("entries");
+  const [resourceFormat, setResourceFormat] = useState<Format>("entries");
+  const [resource, setResource] = useState<Resource>("both");
   const [downloadStatus, setDownloadStatus] = useState<string | null>(null);
   const showDownloadResource = isReelPage() || isStoriesPage();
   const enableDownloadButton = !!(isReelPage() || (isStoriesPage() && snapshot.facebookStoryUrl));
@@ -33,8 +43,17 @@ export default function FacebookPanel({ store, globalState }: Props) {
     ? `Start to download ${isStoriesPage() ? snapshot.facebookStoryUrl : location.href}`
     : 'Disabled';
 
+  const handleDownloadImages = () => {
+    const name =
+      location.pathname.split("/").filter(Boolean).shift() || "facebook";
+    if (imagesFormat === "bash") images.downloadBash(`${name}.sh`);
+    else if (imagesFormat === "node") images.downloadBashNode(`${name}.sh`);
+    else images.download(`${name}.json`);
+  };
+
   const handleDownloadResource = async () => {
     const url = (isStoriesPage() ? snapshot.facebookStoryUrl : location.href) as string;
+    const bucketId = snapshot.facebookStoryBucketId || "unknown";
     setDownloadStatus("Loading...");
     try {
       const response = await fetch(url, {
@@ -47,21 +66,27 @@ export default function FacebookPanel({ store, globalState }: Props) {
       });
       const html = await response.text();
       const normalized = normalizeFacebookSource(html);
-      const videoUrls = extractFacebookVideoUrls(normalized);
-      const storyUrls = extractFacebookStoryThumbnailUrls(html);
+      const videoUrls =
+        resource === "image" ? [] : extractFacebookVideoUrls(normalized);
+      const storyUrls =
+        resource === "video" ? [] : extractFacebookStoryThumbnailUrls(html);
       const all = [...videoUrls, ...storyUrls];
 
       console.log("Video:", videoUrls.length);
       console.log("Story thumbnail:", storyUrls.length);
 
       if (all.length > 0) {
-        images.merge(Object.assign(
+        const entries: Record<string, string> = Object.assign(
           {},
-          ...all.map((u) => mkEntry(u, snapshot.facebookStoryBucketId || "unknown"))
+          ...all
+            .map((u) => mkEntry(u, bucketId))
             .filter((e): e is Record<string, string> => e !== null)
-        ));
-        images.download("facebook-resource.json");
-        images.reset();
+        );
+        const base = `facebook-reel-${bucketId}`;
+        if (resourceFormat === "bash") downloadBashScript(entries, `${base}.sh`);
+        else if (resourceFormat === "node")
+          downloadBashNodeScript(entries, `${base}.sh`);
+        else downloadEntries(entries, `${base}.json`);
         setDownloadStatus("Done!");
       } else {
         setDownloadStatus("Not found");
@@ -73,43 +98,69 @@ export default function FacebookPanel({ store, globalState }: Props) {
   };
 
   return (
-    <div className="bg-gray-50 rounded-lg p-3 space-y-2">
-      <h3 className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-        <SiFacebook className="text-[#1877F2]" size={16} />
-      </h3>
-
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm text-gray-700">
-          Download images
-          <span className="ml-1 text-xs text-gray-400">({count})</span>
-        </span>
-        <button
-          onClick={() => {
-            const name =
-              location.pathname.split("/").filter(Boolean).shift() ||
-              "facebook";
-            images.download(`${name}.json`);
-          }}
-          disabled={count === 0}
-          className="px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
-        >
-          Export
-        </button>
-      </div>
+    <Section
+      icon={<SiFacebook className="text-[#1877F2]" size={16} />}
+      title="Facebook"
+    >
+      <Row
+        label="Download images"
+        badge={count}
+        action={
+          <Button onClick={handleDownloadImages} disabled={count === 0}>
+            Export
+          </Button>
+        }
+      >
+        <Option label="As" htmlFor="fd-fb-images-format">
+          <Select
+            id="fd-fb-images-format"
+            value={imagesFormat}
+            onChange={(e) => setImagesFormat(e.target.value as Format)}
+          >
+            <option value="entries">Entries JSON</option>
+            <option value="bash">Bash cURL</option>
+            <option value="node">Bash Node.js</option>
+          </Select>
+        </Option>
+      </Row>
 
       {showDownloadResource && (
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-sm text-gray-700">Download reel / story</span>
-          <button
-            onClick={handleDownloadResource}
-            disabled={!enableDownloadButton}
-            title={downloadButtonTitle}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
-          >
-            {downloadStatus || "Download"}
-          </button>
-        </div>
+        <Row
+          label="Download reel / story"
+          action={
+            <Button
+              onClick={handleDownloadResource}
+              disabled={!enableDownloadButton}
+              title={downloadButtonTitle}
+            >
+              {downloadStatus || "Download"}
+            </Button>
+          }
+        >
+          <Option label="As" htmlFor="fd-fb-resource-format">
+            <Select
+              id="fd-fb-resource-format"
+              value={resourceFormat}
+              onChange={(e) => setResourceFormat(e.target.value as Format)}
+            >
+              <option value="entries">Entries JSON</option>
+              <option value="bash">Bash cURL</option>
+              <option value="node">Bash Node.js</option>
+            </Select>
+          </Option>
+          <Option label="Resource" htmlFor="fd-fb-resource">
+            <Select
+              id="fd-fb-resource"
+              value={resource}
+              onChange={(e) => setResource(e.target.value as Resource)}
+            >
+              <option value="both">Both</option>
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+            </Select>
+          </Option>
+        </Row>
       )}
-    </div>
+    </Section>
   );
 }

@@ -4,6 +4,9 @@ import { CATEGORY } from "../lib/url-store";
 import { useUrlStore } from "../hooks/useUrlStore";
 import { twitterConfig } from "../lib/interceptors/twitter";
 import { SiX } from "react-icons/si";
+import { Section, Row, Option, Button, Select } from "./ui";
+
+type Format = "entries" | "bash" | "node";
 
 interface Props {
   store: UrlStore;
@@ -13,6 +16,7 @@ export default function TwitterPanel({ store }: Props) {
   const imageCategory = store.getCategory(CATEGORY.IMAGES);
   const { count } = useUrlStore(store, imageCategory);
   const [mode, setMode] = useState(twitterConfig.mode);
+  const [format, setFormat] = useState<Format>("entries");
 
   const handleModeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const next = e.target.value as typeof twitterConfig.mode;
@@ -20,50 +24,47 @@ export default function TwitterPanel({ store }: Props) {
     setMode(next);
   };
 
+  const handleExport = () => {
+    if (format === "bash") imageCategory.downloadBash("twitter-download.sh");
+    else if (format === "node")
+      imageCategory.downloadBashNode("twitter-download.sh");
+    else imageCategory.download("twitter.json");
+  };
+
   return (
-    <div className="bg-gray-50 rounded-lg p-3 space-y-2">
-      <h3 className="flex items-center gap-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-        <SiX className="text-black" size={16} />
-      </h3>
-
-      <div className="flex items-center justify-between gap-2">
-        <label className="text-sm text-gray-700" htmlFor="fd-twitter-mode">
-          Download mode
-        </label>
-        <select
-          id="fd-twitter-mode"
-          value={mode}
-          onChange={handleModeChange}
-          className="text-xs border border-gray-300 rounded-md px-2 py-1 bg-white focus:outline-none focus:ring-1 focus:ring-sky-500"
-        >
-          <option value="both">Both</option>
-          <option value="legacy">Legacy</option>
-          <option value="quoted">Quoted</option>
-        </select>
-      </div>
-
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-sm text-gray-700">
-          Download entries
-          <span className="ml-1 text-xs text-gray-400">({count})</span>
-        </span>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => imageCategory.download("twitter.json")}
-            disabled={count === 0}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
-          >
+    <Section icon={<SiX className="text-black" size={16} />} title="X / Twitter">
+      <Row
+        label="Download entries"
+        badge={count}
+        action={
+          <Button onClick={handleExport} disabled={count === 0}>
             Export
-          </button>
-          <button
-            onClick={() => imageCategory.downloadBash("twitter-download.sh")}
-            disabled={count === 0}
-            className="px-3 py-1.5 text-xs font-medium rounded-md bg-gray-800 text-white hover:bg-gray-900 disabled:bg-gray-200 disabled:text-gray-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
+          </Button>
+        }
+      >
+        <Option label="Download mode" htmlFor="fd-twitter-mode">
+          <Select
+            id="fd-twitter-mode"
+            value={mode}
+            onChange={handleModeChange}
           >
-            Export Bash
-          </button>
-        </div>
-      </div>
-    </div>
+            <option value="both">Both</option>
+            <option value="legacy">Legacy</option>
+            <option value="quoted">Quoted</option>
+          </Select>
+        </Option>
+        <Option label="As" htmlFor="fd-twitter-format">
+          <Select
+            id="fd-twitter-format"
+            value={format}
+            onChange={(e) => setFormat(e.target.value as Format)}
+          >
+            <option value="entries">Entries JSON</option>
+            <option value="bash">Bash cURL</option>
+            <option value="node">Bash Node.js</option>
+          </Select>
+        </Option>
+      </Row>
+    </Section>
   );
 }

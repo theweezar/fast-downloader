@@ -5,6 +5,7 @@ import {
   isAutoScrolling,
 } from "../lib/auto-scroll";
 import type { Platform } from "../lib/platform";
+import { Section, Button } from "./ui";
 
 interface Props {
   platform: Platform;
@@ -29,26 +30,25 @@ export default function AutoScrollControls({ platform }: Props) {
   };
 
   return (
-    <div className="bg-gray-50 rounded-lg p-3">
-      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
-        Auto Scroll
-      </h3>
+    <Section title="Auto Scroll">
       <div className="flex gap-2">
-        <button
+        <Button
+          tone="success"
           onClick={handleStart}
           disabled={scrolling}
-          className="flex-1 px-3 py-1.5 text-xs font-medium rounded-md bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-300 text-white transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="flex-1"
         >
           Start
-        </button>
-        <button
+        </Button>
+        <Button
+          tone="danger"
           onClick={handleStop}
           disabled={!scrolling}
-          className="flex-1 px-3 py-1.5 text-xs font-medium rounded-md bg-red-500 hover:bg-red-600 disabled:bg-gray-300 text-white transition-colors cursor-pointer disabled:cursor-not-allowed"
+          className="flex-1"
         >
           Stop
-        </button>
+        </Button>
       </div>
-    </div>
+    </Section>
   );
 }

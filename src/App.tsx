@@ -25,14 +25,13 @@ export default function App({
         onClick={() => setExpanded((prev) => !prev)}
         expanded={expanded}
       />
-      {expanded && (
-        <Panel
-          platform={platform}
-          store={store}
-          globalState={globalState}
-          onClose={() => setExpanded(false)}
-        />
-      )}
+      <Panel
+        platform={platform}
+        store={store}
+        globalState={globalState}
+        open={expanded}
+        onClose={() => setExpanded(false)}
+      />
     </>
   );
 }
