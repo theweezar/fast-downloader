@@ -37,7 +37,7 @@ function FormatOption({
   onChange: (next: Format) => void;
 }) {
   return (
-    <Option label="As" htmlFor={id}>
+    <Option label="Export As" htmlFor={id}>
       <Select
         id={id}
         value={value}

@@ -53,7 +53,7 @@ export default function TwitterPanel({ store }: Props) {
             <option value="quoted">Quoted</option>
           </Select>
         </Option>
-        <Option label="As" htmlFor="fd-twitter-format">
+        <Option label="Export As" htmlFor="fd-twitter-format">
           <Select
             id="fd-twitter-format"
             value={format}

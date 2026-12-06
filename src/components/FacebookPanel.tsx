@@ -103,7 +103,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
       title="Facebook"
     >
       <Row
-        label="Download images"
+        label="Profile Images"
         badge={count}
         action={
           <Button onClick={handleDownloadImages} disabled={count === 0}>
@@ -111,7 +111,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
           </Button>
         }
       >
-        <Option label="As" htmlFor="fd-fb-images-format">
+        <Option label="Export As" htmlFor="fd-fb-images-format">
           <Select
             id="fd-fb-images-format"
             value={imagesFormat}
@@ -126,7 +126,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
 
       {showDownloadResource && (
         <Row
-          label="Download reel / story"
+          label="Reel / story"
           action={
             <Button
               onClick={handleDownloadResource}
@@ -137,7 +137,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
             </Button>
           }
         >
-          <Option label="As" htmlFor="fd-fb-resource-format">
+          <Option label="Export As" htmlFor="fd-fb-resource-format">
             <Select
               id="fd-fb-resource-format"
               value={resourceFormat}
