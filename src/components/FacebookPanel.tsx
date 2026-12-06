@@ -99,7 +99,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
 
   return (
     <Section
-      icon={<SiFacebook className="text-[#1877F2]" size={16} />}
+      icon={<SiFacebook className="text-brand-facebook" size={16} />}
       title="Facebook"
     >
       <Row

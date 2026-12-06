@@ -11,7 +11,7 @@ export default function FloatingButton({ onClick, expanded }: Props) {
       aria-label="Open Fast Downloader"
       title="Fast Downloader"
       style={{ top: "50%", transform: "translateY(-50%)" }}
-      className="fixed right-0 flex h-12 w-10 items-center justify-center rounded-l-2xl border border-r-0 border-stone-200 bg-stone-50 text-stone-600 transition-colors duration-200 hover:bg-white hover:text-indigo-600 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200 z-[2147483646]"
+      className="fixed right-0 flex h-12 w-10 items-center justify-center rounded-l-2xl border border-r-0 border-tab-border bg-tab text-tab-text transition-colors duration-200 hover:bg-tab-hover hover:text-tab-text-hover cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus z-[2147483646]"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

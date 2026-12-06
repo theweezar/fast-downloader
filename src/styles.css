@@ -1,1 +1,89 @@
 @import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Floating tab */
+  --color-tab: #3457D5;
+  --color-tab-hover: #2545BD;
+  --color-tab-border: #3457D5;
+  --color-tab-text: #FFFFFF;
+  --color-tab-text-hover: #FFFFFF;
+
+  /* Backdrop */
+  --color-backdrop: rgb(24 35 58 / 0.48);
+
+  /* Drawer */
+  --color-drawer: #F5F3ED;
+  --color-drawer-border: #E4E0D5;
+
+  /* Text */
+  --color-heading: #3457D5;
+  --color-title: #18233A;
+  --color-body: #39445A;
+  --color-muted: #737E91;
+  --color-subtle: #9AA3B1;
+
+  /* Section cards */
+  --color-card: #FFFEFC;
+  --color-card-border: #E5E1D7;
+
+  /* Row wells */
+  --color-well: #EDEBF3;
+  --color-well-border: #DFDCE9;
+
+  /* Badges */
+  --color-badge: #E2E9FF;
+  --color-badge-border: #CCD8FF;
+  --color-badge-text: #3457D5;
+
+  /* Form fields */
+  --color-field: #FFFEFC;
+  --color-field-hover: #F0F3FC;
+  --color-field-border: #D8DDE7;
+  --color-field-text: #28364E;
+  --color-field-icon: #737E91;
+
+  /* Icon buttons */
+  --color-icon-hover: #E7EAF3;
+
+  /* Keyboard focus ring */
+  --color-focus: #8CA7FF;
+
+  /* Primary buttons */
+  --color-primary: #3457D5;
+  --color-primary-hover: #2545BD;
+  --color-primary-border: #3457D5;
+  --color-primary-text: #FFFFFF;
+
+  /* Neutral buttons */
+  --color-neutral: #FFFEFC;
+  --color-neutral-hover: #EAE8E0;
+  --color-neutral-border: #D8D5CB;
+  --color-neutral-text: #28364E;
+
+  /* Success */
+  --color-success: #168A70;
+  --color-success-hover: #10745E;
+  --color-success-border: #168A70;
+  --color-success-text: #FFFFFF;
+
+  /* Danger */
+  --color-danger: #E66B62;
+  --color-danger-hover: #D6534B;
+  --color-danger-border: #E66B62;
+  --color-danger-text: #FFFFFF;
+
+  /* Disabled buttons */
+  --color-disabled: #E9E7E0;
+  --color-disabled-border: #E9E7E0;
+  --color-disabled-text: #A5A69F;
+
+  /* Platform brand icons */
+  --color-brand-facebook: #1877F2;
+  --color-brand-instagram: #E4405F;
+  --color-brand-x: #171717;
+  --color-brand-tiktok: #171717;
+}

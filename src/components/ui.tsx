@@ -4,7 +4,10 @@ import type {
   SelectHTMLAttributes,
 } from "react";
 
-/** Shared Soft Modern building blocks used by every panel. */
+/**
+ * Shared Soft Modern building blocks used by every panel.
+ * Colors come from the tokens in styles.css (@theme).
+ */
 
 export function Section({
   title,
@@ -16,9 +19,9 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-stone-200/80 bg-white p-4 space-y-3">
+    <section className="rounded-2xl border border-card-border bg-card p-4 space-y-3">
       {(title || icon) && (
-        <h3 className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+        <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-heading">
           {icon}
           {title}
         </h3>
@@ -44,11 +47,11 @@ export function Row({
   children?: ReactNode;
 }) {
   return (
-    <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-100 p-3">
-      <div className="flex items-center gap-2 text-sm font-medium text-stone-700">
+    <div className="space-y-3 rounded-xl border border-well-border bg-well p-3">
+      <div className="flex items-center gap-2 text-sm font-medium text-body">
         {label}
         {badge !== undefined && badge !== null && (
-          <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-stone-500 border border-stone-200 tabular-nums">
+          <span className="rounded-full border border-badge-border bg-badge px-2 py-0.5 text-[11px] font-medium text-badge-text tabular-nums">
             {badge}
           </span>
         )}
@@ -71,7 +74,7 @@ export function Option({
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <label htmlFor={htmlFor} className="text-xs text-stone-500">
+      <label htmlFor={htmlFor} className="text-xs text-muted">
         {label}
       </label>
       {children}
@@ -83,11 +86,13 @@ type Tone = "primary" | "neutral" | "success" | "danger";
 
 const TONES: Record<Tone, string> = {
   primary:
-    "bg-indigo-50 text-indigo-700 border-indigo-100 hover:bg-indigo-100",
-  neutral: "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100",
+    "bg-primary text-primary-text border-primary-border hover:bg-primary-hover",
+  neutral:
+    "bg-neutral text-neutral-text border-neutral-border hover:bg-neutral-hover",
   success:
-    "bg-emerald-50 text-emerald-700 border-emerald-100 hover:bg-emerald-100",
-  danger: "bg-rose-50 text-rose-700 border-rose-100 hover:bg-rose-100",
+    "bg-success text-success-text border-success-border hover:bg-success-hover",
+  danger:
+    "bg-danger text-danger-text border-danger-border hover:bg-danger-hover",
 };
 
 export function Button({
@@ -98,7 +103,7 @@ export function Button({
   return (
     <button
       {...props}
-      className={`rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200 disabled:cursor-not-allowed disabled:border-stone-100 disabled:bg-stone-50 disabled:text-stone-300 ${TONES[tone]} ${className}`}
+      className={`rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-text ${TONES[tone]} ${className}`}
     />
   );
 }
@@ -112,7 +117,7 @@ export function Select({
     <div className="relative">
       <select
         {...props}
-        className={`appearance-none rounded-xl border border-stone-200 bg-white py-1.5 pl-3 pr-8 text-xs text-stone-700 transition-colors duration-200 hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200 cursor-pointer ${className}`}
+        className={`appearance-none rounded-xl border border-field-border bg-field py-1.5 pl-3 pr-8 text-xs text-field-text transition-colors duration-200 hover:bg-field-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-focus cursor-pointer ${className}`}
       >
         {children}
       </select>
@@ -126,7 +131,7 @@ export function Select({
         strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400"
+        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-field-icon"
       >
         <polyline points="6 9 12 15 18 9" />
       </svg>

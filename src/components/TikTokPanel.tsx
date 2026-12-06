@@ -26,7 +26,7 @@ export default function TikTokPanel({ store }: Props) {
   const active = mode === "images_only" ? images : videos;
 
   return (
-    <Section icon={<SiTiktok className="text-black" size={16} />} title="TikTok">
+    <Section icon={<SiTiktok className="text-brand-tiktok" size={16} />} title="TikTok">
       <Row
         label={mode === "images_only" ? "Images" : "Videos"}
         badge={active.count}

@@ -32,7 +32,7 @@ export default function TwitterPanel({ store }: Props) {
   };
 
   return (
-    <Section icon={<SiX className="text-black" size={16} />} title="X / Twitter">
+    <Section icon={<SiX className="text-brand-x" size={16} />} title="X / Twitter">
       <Row
         label="Download entries"
         badge={count}

@@ -16,7 +16,7 @@ export default function InstagramPanel({ store }: Props) {
 
   return (
     <Section
-      icon={<SiInstagram className="text-[#E4405F]" size={16} />}
+      icon={<SiInstagram className="text-brand-instagram" size={16} />}
       title="Instagram"
     >
       <Row

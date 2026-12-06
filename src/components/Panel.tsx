@@ -43,7 +43,7 @@ export default function Panel({
           backdropFilter: "blur(6px)",
           WebkitBackdropFilter: "blur(6px)",
         }}
-        className={`fixed inset-0 bg-stone-900/20 transition-opacity duration-300 z-[2147483646] ${
+        className={`fixed inset-0 bg-backdrop transition-opacity duration-300 z-[2147483646] ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
@@ -54,16 +54,16 @@ export default function Panel({
         aria-hidden={!open}
         inert={!open}
         style={{ transform: open ? "translateX(0)" : "translateX(calc(100% + 1rem))" }}
-        className="fixed bottom-3 right-3 top-3 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-[#FBF9F6] font-sans text-stone-700 transition-transform duration-300 ease-out z-[2147483647]"
+        className="fixed bottom-3 right-3 top-3 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-drawer-border bg-drawer font-sans text-body transition-transform duration-300 ease-out z-[2147483647]"
       >
         <header className="flex shrink-0 items-center justify-between px-5 py-4">
-          <h1 className="text-base font-semibold text-stone-800">
+          <h1 className="text-lg font-bold tracking-tight text-title">
             Fast Downloader
           </h1>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-xl text-stone-400 transition-colors duration-200 hover:bg-stone-100 hover:text-stone-700 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-200"
+            className="flex h-8 w-8 items-center justify-center rounded-xl text-subtle transition-colors duration-200 hover:bg-icon-hover hover:text-body cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             <IoClose size={18} />
           </button>
