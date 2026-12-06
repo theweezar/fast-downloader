@@ -1,7 +1,7 @@
 import { type UrlStore, type Category, CATEGORY } from "../url-store";
 import { installXHR } from "../interceptor";
 import { safeJsonParse, cleanUrl, parseFileDataFromURL } from "../helpers";
-import { isPhotosPage } from "../facebook-helpers";
+import { isPhotosPage, isStoriesPage } from "../facebook-helpers";
 import type { GlobalState } from "../global-state";
 import type { FacebookState } from "../../types";
 
@@ -85,7 +85,10 @@ export function installFacebookInterceptors(
       if (URIs) images.merge(URIs);
     }
 
-    if (resp?.data?.direct_message_thread_update_seen_state) {
+    if (
+      isStoriesPage() &&
+      resp?.data?.direct_message_thread_update_seen_state
+    ) {
       const dmState = resp.data.direct_message_thread_update_seen_state;
       const bucketID = dmState?.bucket?.id;
       const storyID = dmState?.story?.id;
@@ -94,9 +97,18 @@ export function installFacebookInterceptors(
           `stories/${bucketID}/${storyID}`,
           location.origin
         ).href;
-        globalState.set("facebookStoryUrl", storyUrl);
-        globalState.set("facebookStoryBucketId", bucketID);
-        globalState.set("facebookStoryId", storyID);
+        const prev = globalState.get("story");
+        if (
+          prev?.url !== storyUrl ||
+          prev?.bucketId !== bucketID ||
+          prev?.id !== storyID
+        ) {
+          globalState.set("story", {
+            url: storyUrl,
+            bucketId: bucketID,
+            id: storyID,
+          });
+        }
       }
     }
   });

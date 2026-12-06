@@ -38,9 +38,9 @@ export default function FacebookPanel({ store, globalState }: Props) {
   const [resource, setResource] = useState<Resource>("both");
   const [downloadStatus, setDownloadStatus] = useState<string | null>(null);
   const showDownloadResource = isReelPage() || isStoriesPage();
-  const enableDownloadButton = !!(isReelPage() || (isStoriesPage() && snapshot.facebookStoryUrl));
+  const enableDownloadButton = !!(isReelPage() || (isStoriesPage() && snapshot.story?.url));
   const downloadButtonTitle = enableDownloadButton
-    ? `Start to download ${isStoriesPage() ? snapshot.facebookStoryUrl : location.href}`
+    ? `Start to download ${isStoriesPage() ? snapshot.story?.url : location.href}`
     : 'Disabled';
 
   const handleDownloadImages = () => {
@@ -52,8 +52,8 @@ export default function FacebookPanel({ store, globalState }: Props) {
   };
 
   const handleDownloadResource = async () => {
-    const url = (isStoriesPage() ? snapshot.facebookStoryUrl : location.href) as string;
-    const bucketId = snapshot.facebookStoryBucketId || "unknown";
+    const url = (isStoriesPage() ? snapshot.story?.url : location.href) as string;
+    const bucketId = snapshot.story?.bucketId || "unknown";
     setDownloadStatus("Loading...");
     try {
       const response = await fetch(url, {
