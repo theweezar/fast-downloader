@@ -44,8 +44,10 @@ function extractLikedPostUrls(json: any): string[] {
   try {
     const str = JSON.stringify(json);
 
+    // Header: ("media_id", "media_code", ..., "accessibility_label")
+    // Values: , (<tag>, "<media_id>", "<media_code>", ...) -> the 3rd value is the code.
     const regex =
-      /\\"media_id\\",\s*\\"media_code\\"[\s\S]*?\(bk\.action\.array\.Make,\s*\\"\d+_\d+\\",\s*\\"([A-Za-z0-9_-]+)\\"/g;
+      /\\"media_id\\",\s*\\"media_code\\"[\s\S]*?\\"accessibility_label\\"\s*\)\s*,\s*\(\s*[^,()]+,\s*\\"[^"\\]*\\"\s*,\s*\\"([A-Za-z0-9_-]+)\\"/g;
 
     return Array.from(str.matchAll(regex), ([, code]) =>
       `https://www.instagram.com/p/${code}`
@@ -95,7 +97,7 @@ export function installInstagramInterceptors(store: UrlStore): () => void {
     }
 
     if (
-      xhr.responseURL.includes("graphql/query") &&
+      xhr.responseURL.includes("api/graphql") &&
       !location.pathname.includes("saved/all-posts")
     ) {
       const urls = extractProfileImages(resp);

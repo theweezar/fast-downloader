@@ -86,7 +86,8 @@ export function downloadBashScript(
  */
 export function downloadBashNodeScript(
   store: Record<string, string>,
-  filename: string
+  filename: string,
+  type?: string
 ): void {
   const entries = Object.entries(store).map(([fileName, url]) => ({
     fileName: sanitizeFileName(fileName),
@@ -104,7 +105,7 @@ export function downloadBashNodeScript(
     JSON.stringify({ entries }, null, 2),
     "FD_ENTRIES_EOF",
     "",
-    'download.mjs "$ENTRY_FILE" -o .',
+    `download.mjs "$ENTRY_FILE" -o .${type ? ` -t ${type}` : ""}`,
     "",
     "read -n 1 -s -r -p 'Press any key to close...'",
     "",
@@ -165,8 +166,8 @@ export class Category {
   }
 
   /** Export entries as a bash script that runs the `download.mjs` CLI. */
-  downloadBashNode(filename: string): void {
-    downloadBashNodeScript(this.all(), filename);
+  downloadBashNode(filename: string, type?: string): void {
+    downloadBashNodeScript(this.all(), filename, type);
   }
 }
 

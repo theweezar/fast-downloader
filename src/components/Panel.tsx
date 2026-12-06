@@ -53,8 +53,14 @@ export default function Panel({
         aria-label="Fast Downloader"
         aria-hidden={!open}
         inert={!open}
-        style={{ transform: open ? "translateX(0)" : "translateX(calc(100% + 1rem))" }}
-        className="fixed bottom-3 right-3 top-3 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-drawer-border bg-drawer font-sans text-body transition-transform duration-300 ease-out z-[2147483647]"
+        style={{
+          top: "50%",
+          maxHeight: "calc(100vh - 1.5rem)",
+          transform: open
+            ? "translate(0, -50%)"
+            : "translate(calc(100% + 1rem), -50%)",
+        }}
+        className="fixed right-3 flex w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-drawer-border bg-drawer font-sans text-body transition-transform duration-300 ease-out z-[2147483647]"
       >
         <header className="flex shrink-0 items-center justify-between px-5 py-4">
           <h1 className="text-lg font-bold tracking-tight text-title">
@@ -69,7 +75,7 @@ export default function Panel({
           </button>
         </header>
 
-        <div className="flex-1 space-y-3 overflow-y-auto px-5 pb-6">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-6">
           <AutoScrollControls platform={platform} />
 
           {platform === "facebook" && (
