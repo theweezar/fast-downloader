@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
-import react from "@vitejs/plugin-react";
+import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
 import { resolve, dirname, basename } from "path";
 import { readFileSync, existsSync } from "fs";
@@ -83,7 +83,7 @@ function chromeManifest(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), chromeManifest()],
+  plugins: [preact(), tailwindcss(), chromeManifest()],
   build: {
     rollupOptions: {
       input: resolve(__dirname, "src/content.tsx"),

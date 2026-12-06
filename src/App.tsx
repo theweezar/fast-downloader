@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import FloatingButton from "./components/FloatingButton";
 import Panel from "./components/Panel";
 import type { Platform } from "./lib/platform";

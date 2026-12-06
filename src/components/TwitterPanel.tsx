@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import type { UrlStore } from "../lib/url-store";
 import { CATEGORY } from "../lib/url-store";
 import { useUrlStore } from "../hooks/useUrlStore";
@@ -18,8 +18,8 @@ export default function TwitterPanel({ store }: Props) {
   const [mode, setMode] = useState(twitterConfig.mode);
   const [format, setFormat] = useState<Format>("entries");
 
-  const handleModeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const next = e.target.value as typeof twitterConfig.mode;
+  const handleModeChange = (e: Event) => {
+    const next = (e.target as HTMLSelectElement).value as typeof twitterConfig.mode;
     twitterConfig.mode = next;
     setMode(next);
   };
@@ -57,7 +57,7 @@ export default function TwitterPanel({ store }: Props) {
           <Select
             id="fd-twitter-format"
             value={format}
-            onChange={(e) => setFormat(e.target.value as Format)}
+            onChange={(e) => setFormat(e.currentTarget.value as Format)}
           >
             <option value="entries">Entries JSON</option>
             <option value="bash">Bash cURL</option>

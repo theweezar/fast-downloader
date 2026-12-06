@@ -1,4 +1,5 @@
-import { useSyncExternalStore, useCallback } from "react";
+import { useCallback } from "preact/hooks";
+import { useSyncExternalStore } from "preact/compat";
 import type { Category } from "../lib/url-store";
 import type { UrlStore } from "../lib/url-store";
 

@@ -1,8 +1,4 @@
-import type {
-  ButtonHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-} from "react";
+import type { ComponentChildren, JSX } from "preact";
 
 /**
  * Shared Soft Modern building blocks used by every panel.
@@ -14,9 +10,9 @@ export function Section({
   icon,
   children,
 }: {
-  title?: ReactNode;
-  icon?: ReactNode;
-  children: ReactNode;
+  title?: ComponentChildren;
+  icon?: ComponentChildren;
+  children: ComponentChildren;
 }) {
   return (
     <section className="rounded-2xl border border-card-border bg-card p-4 space-y-3">
@@ -41,10 +37,10 @@ export function Row({
   action,
   children,
 }: {
-  label: ReactNode;
-  badge?: ReactNode;
-  action: ReactNode;
-  children?: ReactNode;
+  label: ComponentChildren;
+  badge?: ComponentChildren;
+  action: ComponentChildren;
+  children?: ComponentChildren;
 }) {
   return (
     <div className="space-y-3 rounded-xl border border-well-border bg-well p-3">
@@ -68,9 +64,9 @@ export function Option({
   htmlFor,
   children,
 }: {
-  label: ReactNode;
+  label: ComponentChildren;
   htmlFor?: string;
-  children: ReactNode;
+  children: ComponentChildren;
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
@@ -99,7 +95,7 @@ export function Button({
   tone = "primary",
   className = "",
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & { tone?: Tone }) {
+}: JSX.IntrinsicElements["button"] & { tone?: Tone }) {
   return (
     <button
       {...props}
@@ -112,7 +108,7 @@ export function Select({
   className = "",
   children,
   ...props
-}: SelectHTMLAttributes<HTMLSelectElement>) {
+}: JSX.IntrinsicElements["select"]) {
   return (
     <div className="relative">
       <select

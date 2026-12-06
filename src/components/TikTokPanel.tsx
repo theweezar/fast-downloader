@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import type { UrlStore } from "../lib/url-store";
 import { CATEGORY } from "../lib/url-store";
 import { useUrlStore } from "../hooks/useUrlStore";
@@ -17,8 +17,8 @@ export default function TikTokPanel({ store }: Props) {
   const videos = useUrlStore(store, videoCategory);
   const [mode, setMode] = useState(tiktokConfig.mode);
 
-  const handleModeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const next = e.target.value as typeof tiktokConfig.mode;
+  const handleModeChange = (e: Event) => {
+    const next = (e.target as HTMLSelectElement).value as typeof tiktokConfig.mode;
     tiktokConfig.mode = next;
     setMode(next);
   };

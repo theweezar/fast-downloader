@@ -1,5 +1,4 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
+import { render } from "preact";
 import App from "./App";
 import styles from "./styles.css?inline";
 import { detectPlatform } from "./lib/platform";
@@ -46,14 +45,13 @@ if (platform) {
     const container = document.createElement("div");
     shadow.appendChild(container);
 
-    createRoot(container).render(
-      <React.StrictMode>
-        <App
-          platform={platform}
-          store={store}
-          globalState={globalState}
-        />
-      </React.StrictMode>
+    render(
+      <App
+        platform={platform}
+        store={store}
+        globalState={globalState}
+      />,
+      container
     );
 
     console.log("[FastDL] UI injected into page.");

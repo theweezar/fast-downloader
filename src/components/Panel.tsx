@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect } from "preact/hooks";
 import type { Platform } from "../lib/platform";
 import type { UrlStore } from "../lib/url-store";
 import type { GlobalState } from "../lib/global-state";
@@ -48,7 +48,7 @@ export default function Panel({
         }`}
       />
 
-      <aside
+      <div
         role="dialog"
         aria-label="Fast Downloader"
         aria-hidden={!open}
@@ -79,7 +79,7 @@ export default function Panel({
           {platform === "twitter" && <TwitterPanel store={store} />}
           {platform === "tiktok" && <TikTokPanel store={store} />}
         </div>
-      </aside>
+      </div>
     </>
   );
 }

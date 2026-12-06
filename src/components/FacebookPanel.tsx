@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import type { UrlStore } from "../lib/url-store";
 import {
   CATEGORY,
@@ -115,7 +115,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
           <Select
             id="fd-fb-images-format"
             value={imagesFormat}
-            onChange={(e) => setImagesFormat(e.target.value as Format)}
+            onChange={(e) => setImagesFormat(e.currentTarget.value as Format)}
           >
             <option value="entries">Entries JSON</option>
             <option value="bash">Bash cURL</option>
@@ -141,7 +141,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
             <Select
               id="fd-fb-resource-format"
               value={resourceFormat}
-              onChange={(e) => setResourceFormat(e.target.value as Format)}
+              onChange={(e) => setResourceFormat(e.currentTarget.value as Format)}
             >
               <option value="entries">Entries JSON</option>
               <option value="bash">Bash cURL</option>
@@ -152,7 +152,7 @@ export default function FacebookPanel({ store, globalState }: Props) {
             <Select
               id="fd-fb-resource"
               value={resource}
-              onChange={(e) => setResource(e.target.value as Resource)}
+              onChange={(e) => setResource(e.currentTarget.value as Resource)}
             >
               <option value="both">Both</option>
               <option value="image">Image</option>
